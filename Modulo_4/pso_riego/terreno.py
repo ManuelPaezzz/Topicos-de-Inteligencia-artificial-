@@ -40,23 +40,22 @@ def _normalizar(a, mascara, p_bajo=2, p_alto=98):
 
 @dataclass
 class Campo:
-    """Capas ráster de un campo sobre una malla regular (coordenadas en metros)."""
 
     nombre: str
-    x: np.ndarray                 # (nx,) centros de celda en X (m)
-    y: np.ndarray                 # (ny,) centros de celda en Y (m)
-    mascara: np.ndarray           # (ny, nx) True = celda dentro del campo
-    humedad: np.ndarray           # % volumétrico
-    elevacion: np.ndarray         # m s.n.m.
-    salinidad: np.ndarray         # dS/m
-    temperatura: np.ndarray       # °C
-    cultivo: np.ndarray           # código entero (0 maíz, 1 tomate, 2 chile), -1 fuera
-    materia_organica: np.ndarray  # %
-    cobertura: np.ndarray | None = None   # 0 = suelo desnudo, 1 = cubierto
-    muestras: dict | None = None  # puntos originales (si provienen de una tabla)
+    x: np.ndarray
+    y: np.ndarray
+    mascara: np.ndarray
+    humedad: np.ndarray
+    elevacion: np.ndarray
+    salinidad: np.ndarray
+    temperatura: np.ndarray
+    cultivo: np.ndarray
+    materia_organica: np.ndarray
+    cobertura: np.ndarray | None = None
+    muestras: dict | None = None
     derivados: dict = field(default_factory=dict)
 
-    # ------------------------------------------------------------------ util
+
     @property
     def dx(self):
         return float(self.x[1] - self.x[0])
@@ -98,25 +97,25 @@ class Campo:
         en_rect = (puntos[:, 0] >= x0) & (puntos[:, 0] <= x1) & (puntos[:, 1] >= y0) & (puntos[:, 1] <= y1)
         return en_rect & self.valor_en(self.mascara, puntos)
 
-    # ------------------------------------------------------------ derivados
+
     def calcular_derivados(self, pesos: dict | None = None):
         """Calcula índices agronómicos y el mapa de importancia."""
         pesos = {**PESOS_IMPORTANCIA, **(pesos or {})}
         m = self.mascara
         celda = 0.5 * (self.dx + self.dy)
 
-        # Topografía: pendiente (%) y TPI (elevación menos media local ~ 600 m)
+
         gy, gx = np.gradient(self.elevacion, self.dy, self.dx)
         pendiente = np.hypot(gx, gy) * 100.0
         sigma = max(1.0, 600.0 / celda)
         tpi = self.elevacion - gaussian_filter(self.elevacion, sigma)
 
-        # Variabilidad local de humedad (desv. estándar en ventana)
+
         k = max(3, int(round(800.0 / celda)) | 1)
         media = uniform_filter(self.humedad, k)
         var_local = np.sqrt(np.maximum(uniform_filter(self.humedad ** 2, k) - media ** 2, 0.0))
 
-        # Parámetros por celda según cultivo
+
         cult = np.where(m, self.cultivo, 0)
         theta_obj = np.vectorize(lambda c: PARAMETROS_CULTIVO[c]["theta_obj"])(cult)
         banda = np.vectorize(lambda c: PARAMETROS_CULTIVO[c]["banda"])(cult)
@@ -124,17 +123,16 @@ class Campo:
         b_mh = np.vectorize(lambda c: PARAMETROS_CULTIVO[c]["pendiente_mh"])(cult)
         ky = np.vectorize(lambda c: PARAMETROS_CULTIVO[c]["ky"])(cult)
 
-        # Estrés hídrico: desviación respecto al objetivo, en bandas de tolerancia
+
         estres = np.clip(np.abs(self.humedad - theta_obj) / banda, 0, 3) / 3 * (ky / 1.25)
         # Pérdida de rendimiento por salinidad (Maas–Hoffman), fracción 0–1
         perdida_sal = np.clip(b_mh * np.maximum(self.salinidad - ec_u, 0) / 100.0, 0, 1)
 
-        # Erosión: pendiente × fracción de suelo desnudo
+
         cobertura = self.cobertura if self.cobertura is not None else np.full_like(self.humedad, 0.5)
         erosion = _normalizar(pendiente, m) * (1.0 - cobertura)
 
-        # Retención de agua (0.70 – 0.95): mejora con materia orgánica y en
-        # depresiones (TPI < 0); empeora con salinidad (dispersión del suelo)
+
         ret = (0.85 + 0.10 * np.clip((self.materia_organica - 1.0) / 0.5, -1, 1)
                + 0.04 * np.clip(-tpi / (np.std(tpi[m]) + 1e-9), -1, 1) * 0.5
                - 0.05 * _normalizar(self.salinidad, m))
@@ -209,7 +207,7 @@ def campo_desde_csv(ruta, resolucion=70, suavizado=2.0, semilla_mo=7):
     hull = Delaunay(pts)
     mascara = (hull.find_simplex(malla) >= 0).reshape(X.shape)
 
-    escala = 1000.0  # interpolar en km mejora el condicionamiento
+    escala = 1000.0  
     def interp(v):
         rbf = RBFInterpolator(pts / escala, v, kernel="thin_plate_spline", smoothing=suavizado)
         return rbf(malla / escala).reshape(X.shape)
