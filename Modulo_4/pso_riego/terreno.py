@@ -199,18 +199,7 @@ def leer_csv(ruta):
 
 
 def campo_desde_csv(ruta, resolucion=70, suavizado=2.0, semilla_mo=7):
-    """
-    Construye el campo de Guasave a partir de la tabla de muestras.
-
-    * Variables continuas: interpolación RBF *thin-plate spline* con suavizado
-      (las 100 muestras son ruidosas; el suavizado evita sobreajuste).
-    * Cultivo: vecino más cercano (teselación de Voronoi = parcelas).
-    * Máscara: envolvente convexa de los puntos de muestreo.
-    * Materia orgánica: la tabla no la incluye; se estima entre 0.8 % y 1.5 %
-      a partir de salinidad y pendiente (zonas salinas y con pendiente pierden
-      más materia orgánica), coherente con el descenso de 1.5 % a < 1 %
-      reportado para la región.
-    """
+  
     d = leer_csv(ruta)
     px, py, lat0, lon0 = latlon_a_metros(d["latitud"], d["longitud"])
     pts = np.column_stack([px, py])
