@@ -1,33 +1,3 @@
-"""
-Función objetivo para la ubicación de K sensores.
-
-Representación (espacio de búsqueda)
-------------------------------------
-Una solución es un vector real de dimensión 2K:
-
-    x = [x_1, y_1, x_2, y_2, ..., x_K, y_K]      (metros)
-
-acotado al rectángulo envolvente del campo. El espacio de estados es por
-tanto continuo, R^(2K), y cada partícula del enjambre es una configuración
-completa de sensores.
-
-Costo (a minimizar, cada término normalizado ≈ [0, 1])
------------------------------------------------------
-J(x) = a·C_cob + b·C_rep + c·C_cul + d·C_red + e·C_fuera
-
-* C_cob  – cobertura ponderada: falta de cobertura de cada celda,
-           1 − exp(−(d_min/R)²), ponderada por el mapa de importancia
-           (estrés hídrico, salinidad, microrrelieve, variabilidad, erosión,
-           materia orgánica, temperatura).
-* C_rep  – representatividad: error (RMSE ponderado) al reconstruir el mapa
-           de humedad sólo con las lecturas de los sensores (interpolación IDW),
-           normalizado por la desviación estándar de la humedad. Captura la
-           variabilidad espacial de la humedad.
-* C_cul  – representación de cultivos: cada cultivo con ≥ 5 % del área debe
-           tener un mínimo de sensores proporcional a su superficie.
-* C_red  – redundancia: penaliza sensores a menos de ``d_min`` entre sí.
-* C_fuera– penaliza sensores fuera del campo (campos no rectangulares).
-"""
 from __future__ import annotations
 
 import numpy as np
