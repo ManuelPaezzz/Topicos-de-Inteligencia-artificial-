@@ -174,12 +174,8 @@ class Campo:
             fraccion_cultivos={k: round(v, 3) for k, v in frac.items()},
         )
 
-
-# ---------------------------------------------------------------------------
-# Construcción desde la tabla de Guasave
-# ---------------------------------------------------------------------------
 def latlon_a_metros(lat, lon, lat0=None, lon0=None):
-    """Proyección equirectangular local (error < 0.1 % en ~10 km)."""
+
     lat = np.asarray(lat, float)
     lon = np.asarray(lon, float)
     lat0 = lat.min() if lat0 is None else lat0
