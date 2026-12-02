@@ -15,7 +15,7 @@ Repositorio con proyectos desarrollados para la materia de **Tópicos de Intelig
 
 ```text
 Topicos-de-Inteligencia-artificial-/
-├── Modulo_1/
+├── Modulo_2/
 │   ├── LEEME.txt
 │   │
 │   ├── # Scripts principales
