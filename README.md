@@ -6,7 +6,7 @@ Repositorio con proyectos desarrollados para la materia de **Tópicos de Intelig
 
 | Módulo | Tema / Proyecto | Descripción | Archivos principales |
 | :---: | :--- | :--- | :--- |
-| **01** | **Optimización de Rutas con Recocido Simulado** | Validación de datos de distribución, generación de rutas iniciales, optimización mediante *Simulated Annealing* (Recocido Simulado), evaluación de rendimiento en 30 pruebas y visualización geoespacial. | `recocido_simulado.py`, `evaluacion_rendimiento.py`, `mapa_rutas.py` |
+| **02** | **Optimización de Rutas con Recocido Simulado** | Validación de datos de distribución, generación de rutas iniciales, optimización mediante *Simulated Annealing* (Recocido Simulado), evaluación de rendimiento en 30 pruebas y visualización geoespacial. | `recocido_simulado.py`, `evaluacion_rendimiento.py`, `mapa_rutas.py` |
 | **04** | **Optimización de Sensores de Humedad con PSO** | Implementación de *Particle Swarm Optimization* (PSO) para ubicar sensores de humedad de suelo en campos agrícolas de Guasave, Sinaloa| `run_experimentos.py`, `pso_riego/pso.py`, `pso_riego/objetivo.py`, `demo_pso_riego.ipynb` |
 
 ---
