@@ -1,13 +1,3 @@
-"""
-Métodos de referencia para comparar contra PSO.
-
-* colocacion_aleatoria – K sensores al azar dentro del campo (práctica sin criterio).
-* busqueda_aleatoria   – mejor de N configuraciones aleatorias, con el MISMO
-                         presupuesto de evaluaciones que PSO (control justo).
-* colocacion_rejilla   – malla regular recortada al campo (práctica común).
-* kmedias_ponderado    – centros de k-medias sobre las celdas ponderadas por
-                         importancia (heurística de ingeniería fuerte).
-"""
 from __future__ import annotations
 
 import numpy as np
