@@ -29,7 +29,7 @@ PESOS_IMPORTANCIA = dict(
 
 
 def _normalizar(a, mascara, p_bajo=2, p_alto=98):
-    """Escala a [0, 1] usando percentiles dentro de la máscara (robusto a atípicos)."""
+
     v = a[mascara]
     lo, hi = np.percentile(v, [p_bajo, p_alto])
     if hi - lo < 1e-12:
@@ -73,24 +73,24 @@ class Campo:
 
     @property
     def limites(self):
-        """(x_min, x_max, y_min, y_max) del rectángulo envolvente."""
+
         return (float(self.x[0] - self.dx / 2), float(self.x[-1] + self.dx / 2),
                 float(self.y[0] - self.dy / 2), float(self.y[-1] + self.dy / 2))
 
     def celdas(self):
-        """Coordenadas (N, 2) de las celdas dentro de la máscara."""
+
         X, Y = np.meshgrid(self.x, self.y)
         return np.column_stack([X[self.mascara], Y[self.mascara]])
 
     def valor_en(self, capa, puntos):
-        """Muestrea una capa (vecino más cercano) en puntos (M, 2) en metros."""
+
         puntos = np.atleast_2d(puntos)
         ix = np.clip(np.round((puntos[:, 0] - self.x[0]) / self.dx).astype(int), 0, len(self.x) - 1)
         iy = np.clip(np.round((puntos[:, 1] - self.y[0]) / self.dy).astype(int), 0, len(self.y) - 1)
         return capa[iy, ix]
 
     def dentro(self, puntos):
-        """Booleano: ¿cada punto cae en una celda del campo?"""
+
         puntos = np.atleast_2d(puntos)
         x0, x1, y0, y1 = self.limites
         en_rect = (puntos[:, 0] >= x0) & (puntos[:, 0] <= x1) & (puntos[:, 1] >= y0) & (puntos[:, 1] <= y1)
@@ -98,7 +98,7 @@ class Campo:
 
 
     def calcular_derivados(self, pesos: dict | None = None):
-        """Calcula índices agronómicos y el mapa de importancia."""
+
         pesos = {**PESOS_IMPORTANCIA, **(pesos or {})}
         m = self.mascara
         celda = 0.5 * (self.dx + self.dy)
@@ -124,7 +124,7 @@ class Campo:
 
 
         estres = np.clip(np.abs(self.humedad - theta_obj) / banda, 0, 3) / 3 * (ky / 1.25)
-        # Pérdida de rendimiento por salinidad (Maas–Hoffman), fracción 0–1
+
         perdida_sal = np.clip(b_mh * np.maximum(self.salinidad - ec_u, 0) / 100.0, 0, 1)
 
 
@@ -250,7 +250,7 @@ ESCENARIOS = {
 
 
 def campo_sintetico(tipo, lado_m=3000.0, resolucion=60, semilla=0):
-    """Genera uno de los escenarios de ``ESCENARIOS`` (campo de lado ``lado_m``)."""
+
     if tipo not in ESCENARIOS:
         raise ValueError(f"Escenario desconocido: {tipo}. Opciones: {list(ESCENARIOS)}")
     rng = np.random.default_rng(semilla)
