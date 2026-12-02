@@ -8,7 +8,7 @@ import numpy as np
 from scipy.interpolate import RBFInterpolator
 from scipy.ndimage import gaussian_filter, uniform_filter
 from scipy.spatial import Delaunay, cKDTree
-
+"humedad objetivo, banda de tolerancia, umbral de salinidad, pendiente de perdida de rendimiento maas-hoffman y profundidad radicular y factor de respuesta al agua"
 PARAMETROS_CULTIVO = {
     0: dict(nombre="Maíz",   theta_obj=26.0, banda=6.0, ec_umbral=1.7, pendiente_mh=12.0, zr=1.00, ky=1.25),
     1: dict(nombre="Tomate", theta_obj=30.0, banda=5.0, ec_umbral=2.5, pendiente_mh=9.9,  zr=0.70, ky=1.05),
