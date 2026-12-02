@@ -1,21 +1,3 @@
-"""
-Modelo espacial del campo agrícola.
-
-Convierte una tabla de muestras puntuales (humedad, cultivo, elevación,
-salinidad, temperatura, lat/lon) en un conjunto de capas ráster sobre una
-malla regular, y deriva de ellas los índices agronómicos que usa la función
-objetivo:
-
-* microrrelieve (TPI, Topographic Position Index) y pendiente,
-* materia orgánica estimada y riesgo de erosión,
-* estrés hídrico relativo al requerimiento de cada cultivo,
-* pérdida de rendimiento por salinidad (modelo de Maas–Hoffman),
-* variabilidad local de la humedad,
-* mapa de importancia (peso) de cada celda para el monitoreo.
-
-También genera campos sintéticos con distintas configuraciones de terreno
-para las pruebas funcionales.
-"""
 from __future__ import annotations
 
 import csv
@@ -27,16 +9,6 @@ from scipy.interpolate import RBFInterpolator
 from scipy.ndimage import gaussian_filter, uniform_filter
 from scipy.spatial import Delaunay, cKDTree
 
-# ---------------------------------------------------------------------------
-# Parámetros agronómicos por cultivo (supuestos documentados)
-# ---------------------------------------------------------------------------
-# theta_obj : humedad volumétrica objetivo (%) en la zona de raíces
-# banda     : tolerancia (± puntos %) antes de considerar estrés
-# ec_umbral : umbral de salinidad del extracto de saturación (dS/m)
-# pendiente_mh: % de pérdida de rendimiento por cada dS/m sobre el umbral
-#               (Maas & Hoffman, 1977; Ayers & Westcot, FAO-29, 1985)
-# zr        : profundidad radicular efectiva (m) (FAO-56, valores típicos)
-# ky        : factor de respuesta del rendimiento al agua (FAO-33)
 PARAMETROS_CULTIVO = {
     0: dict(nombre="Maíz",   theta_obj=26.0, banda=6.0, ec_umbral=1.7, pendiente_mh=12.0, zr=1.00, ky=1.25),
     1: dict(nombre="Tomate", theta_obj=30.0, banda=5.0, ec_umbral=2.5, pendiente_mh=9.9,  zr=0.70, ky=1.05),
