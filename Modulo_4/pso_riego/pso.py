@@ -1,24 +1,3 @@
-"""
-Optimización por Enjambre de Partículas (PSO).
-
-Implementación propia en NumPy con la misma convención que PySwarms
-(``options = {'c1', 'c2', 'w'}``, ``optimize(f, iters)`` donde ``f`` recibe
-la matriz (n_particulas, dimensiones) y devuelve un vector de costos), de modo
-que el proyecto funciona aunque PySwarms no esté instalado y los resultados
-pueden contrastarse con ``optimizar_con_pyswarms``.
-
-Ecuaciones (Kennedy & Eberhart, 1995; Shi & Eberhart, 1998):
-
-    v_i ← w·v_i + c1·r1·(pbest_i − x_i) + c2·r2·(g_i − x_i)
-    x_i ← x_i + v_i
-
-* ``w`` decrece linealmente de ``w_max`` a ``w_min`` (exploración → explotación).
-* ``g_i`` es el mejor global (topología estrella) o el mejor de los vecinos
-  en un anillo (topología ``'anillo'``, más diversa).
-* Velocidad limitada a ``vmax = fraccion_vmax · (ub − lb)``.
-* Frontera: las partículas que salen se reflejan dentro de los límites y la
-  componente de velocidad correspondiente se invierte y amortigua.
-"""
 from __future__ import annotations
 
 import time
@@ -56,7 +35,6 @@ class PSO:
         self.rng = np.random.default_rng(semilla)
         self.init_pos = None if init_pos is None else np.asarray(init_pos, float)
 
-    # ------------------------------------------------------------------
     def _mejor_vecindario(self, pbest, pcost):
         if self.topologia == "global":
             return np.broadcast_to(pbest[np.argmin(pcost)], pbest.shape)
@@ -125,10 +103,7 @@ class PSO:
 
 
 def optimizar_con_pyswarms(problema, n_particulas=40, iters=200, options=None, semilla=None):
-    """
-    Resuelve el mismo problema con PySwarms (si está instalado).
-    Devuelve (mejor_costo, mejor_posicion) o lanza ImportError.
-    """
+  
     import pyswarms as ps  # noqa: WPS433 (import opcional)
 
     if semilla is not None:
