@@ -7,7 +7,8 @@ Repositorio con proyectos desarrollados para la materia de **Tópicos de Intelig
 | Módulo | Tema / Proyecto | Descripción | Archivos principales |
 | :---: | :--- | :--- | :--- |
 | **02** | **Optimización de Rutas con Recocido Simulado** | Validación de datos de distribución, generación de rutas iniciales, optimización mediante *Simulated Annealing* (Recocido Simulado), evaluación de rendimiento en 30 pruebas y visualización geoespacial. | `recocido_simulado.py`, `evaluacion_rendimiento.py`, `mapa_rutas.py` |
-| **04** | **Optimización de Sensores de Humedad con PSO** | Implementación de *Particle Swarm Optimization* (PSO) para ubicar sensores de humedad de suelo en campos agrícolas de Guasave, Sinaloa| `run_experimentos.py`, `pso_riego/pso.py`, `pso_riego/objetivo.py`, `demo_pso_riego.ipynb` |
+| **03** | **Problema de las 8 Reinas con Búsqueda Tabú** | Resolución del problema de las 8 reinas mediante la metaheurística de *Tabu Search* (Búsqueda Tabú) con lista tabú temporal, criterio de aspiración y métricas de ejecución. | `8 REYNAS.py` |
+| **04** | **Optimización de Sensores de Humedad con PSO** | Implementación de *Particle Swarm Optimization* (PSO) para ubicar sensores de humedad de suelo en campos agrícolas de Guasave, Sinaloa. | `run_experimentos.py`, `pso_riego/pso.py`, `pso_riego/objetivo.py`, `demo_pso_riego.ipynb` |
 
 ---
 
@@ -45,6 +46,9 @@ Topicos-de-Inteligencia-artificial-/
 │       ├── grafica_convergencia_semilla_42.png
 │       ├── grafica_comparacion_distancias.png
 │       └── mapa_geoespacial_actualizado.html
+│
+├── Modulo_3/
+│   └── 8 REYNAS.py
 │
 ├── Modulo_4/
 │   ├── README.md
