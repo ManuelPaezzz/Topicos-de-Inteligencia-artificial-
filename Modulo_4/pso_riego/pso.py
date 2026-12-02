@@ -38,7 +38,6 @@ class PSO:
     def _mejor_vecindario(self, pbest, pcost):
         if self.topologia == "global":
             return np.broadcast_to(pbest[np.argmin(pcost)], pbest.shape)
-        # Anillo: cada partícula ve a k vecinos a cada lado
         idx = np.arange(self.n)
         vecinos = np.stack([(idx + o) % self.n for o in range(-self.k_vecinos, self.k_vecinos + 1)], axis=1)
         mejor = vecinos[idx, np.argmin(pcost[vecinos], axis=1)]
@@ -67,7 +66,6 @@ class PSO:
             v = np.clip(v, -self.vmax, self.vmax)
             x = x + v
 
-            # Frontera reflectante
             bajo, alto = x < self.lb, x > self.ub
             x = np.where(bajo, 2 * self.lb - x, x)
             x = np.where(alto, 2 * self.ub - x, x)
@@ -103,8 +101,8 @@ class PSO:
 
 
 def optimizar_con_pyswarms(problema, n_particulas=40, iters=200, options=None, semilla=None):
-  
-    import pyswarms as ps  # noqa: WPS433 (import opcional)
+
+    import pyswarms as ps
 
     if semilla is not None:
         np.random.seed(semilla)
