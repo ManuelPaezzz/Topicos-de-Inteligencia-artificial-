@@ -199,7 +199,7 @@ def leer_csv(ruta):
 
 
 def campo_desde_csv(ruta, resolucion=70, suavizado=2.0, semilla_mo=7):
-  
+
     d = leer_csv(ruta)
     px, py, lat0, lon0 = latlon_a_metros(d["latitud"], d["longitud"])
     pts = np.column_stack([px, py])
@@ -241,10 +241,6 @@ def campo_desde_csv(ruta, resolucion=70, suavizado=2.0, semilla_mo=7):
     campo.calcular_derivados()
     return campo
 
-
-# ---------------------------------------------------------------------------
-# Campos sintéticos (pruebas funcionales en distintas configuraciones)
-# ---------------------------------------------------------------------------
 def _campo_aleatorio(rng, forma, escala_celdas):
     """Campo gaussiano correlacionado, media 0 y desviación 1."""
     z = gaussian_filter(rng.normal(size=forma), escala_celdas, mode="reflect")
