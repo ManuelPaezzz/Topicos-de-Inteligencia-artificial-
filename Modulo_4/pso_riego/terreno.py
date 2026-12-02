@@ -207,7 +207,7 @@ def campo_desde_csv(ruta, resolucion=70, suavizado=2.0, semilla_mo=7):
     hull = Delaunay(pts)
     mascara = (hull.find_simplex(malla) >= 0).reshape(X.shape)
 
-    escala = 1000.0  
+    escala = 1000.0
     def interp(v):
         rbf = RBFInterpolator(pts / escala, v, kernel="thin_plate_spline", smoothing=suavizado)
         return rbf(malla / escala).reshape(X.shape)

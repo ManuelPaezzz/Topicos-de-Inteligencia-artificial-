@@ -1,13 +1,3 @@
-"""
-Experimentos y pruebas funcionales del proyecto.
-
-Uso:
-    python run_experimentos.py            # completo (~5–10 min)
-    python run_experimentos.py --rapido   # versión reducida (~1 min)
-
-Genera ``resultados/resultados.json``, tablas CSV y figuras en
-``resultados/figuras``.
-"""
 from __future__ import annotations
 
 import argparse
