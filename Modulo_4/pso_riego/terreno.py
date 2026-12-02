@@ -16,9 +16,8 @@ PARAMETROS_CULTIVO = {
 }
 CODIGO_CULTIVO = {p["nombre"]: c for c, p in PARAMETROS_CULTIVO.items()}
 
-# Pesos de cada factor en el mapa de importancia
 PESOS_IMPORTANCIA = dict(
-    base=1.0,           # toda celda cultivada merece algo de monitoreo
+    base=1.0,
     estres_hidrico=2.0,
     salinidad=1.5,
     microrrelieve=1.0,
