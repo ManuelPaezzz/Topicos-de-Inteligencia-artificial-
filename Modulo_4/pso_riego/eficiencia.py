@@ -1,36 +1,3 @@
-"""
-Simulación de un evento de riego guiado por sensores y métricas de eficiencia.
-
-Modelo
-------
-1. Lámina neta requerida por celda (mm):
-       L_net = max(0, θ* − θ) / 100 · Zr · 1000
-   θ* y Zr dependen del cultivo (``PARAMETROS_CULTIVO``).
-2. Lámina bruta: L_bruta = L_net / (η_ret · (1 − LR))
-   η_ret: eficiencia de retención del suelo (materia orgánica, microrrelieve,
-          salinidad) y LR: fracción de lavado por salinidad
-          LR = clip(0.05 + 0.04·max(0, CE − umbral_cultivo), 0.05, 0.30).
-3. Riego IDEAL: cada celda recibe exactamente su lámina bruta (información
-   perfecta, cota superior).
-4. Riego GUIADO POR SENSORES, dos modos:
-   * ``'idw'`` (por defecto, riego de precisión de tasa variable): con las
-     lecturas de los K sensores se interpola un mapa de humedad (IDW, p = 2)
-     y la lámina de cada celda se calcula con la humedad estimada.
-   * ``'zonas'`` (sectores fijos): cada celda pertenece al sensor más cercano
-     de su mismo cultivo (o al más cercano si no hay) y toda la zona se riega
-     con la lectura de ese sensor.
-5. Riego UNIFORME (referencia tradicional): una sola lámina para todo el
-   campo, calculada con la humedad media.
-
-Métricas
---------
-* sobre-riego (m³)  : Σ max(0, aplicada − ideal)
-* déficit (m³)      : Σ max(0, ideal − aplicada)
-* eficiencia de aplicación = Σ min(aplicada, ideal) / Σ aplicada
-* adecuación               = Σ min(aplicada, ideal) / Σ ideal
-* índice de eficiencia hídrica IEH = 1 − (sobre + déficit) / Σ ideal
-* % de área con estrés (recibe < 80 % de lo que necesita)
-"""
 from __future__ import annotations
 
 import numpy as np
@@ -44,7 +11,6 @@ def _param(cultivo, clave):
 
 
 def laminas(campo, theta):
-    """Lámina bruta (mm) para cada celda de la máscara dada una humedad θ."""
     m = campo.mascara
     cult = campo.cultivo[m]
     theta_obj = _param(cult, "theta_obj")
@@ -101,11 +67,7 @@ def humedad_idw(campo, sensores, potencia=2.0):
 
 
 def simular_riego(campo, sensores=None, modo="idw"):
-    """
-    Devuelve métricas del riego guiado por ``sensores`` (K, 2). Si ``sensores``
-    es None, simula el riego uniforme tradicional (una lámina por cultivo,
-    calculada con la humedad media del campo).
-    """
+
     m = campo.mascara
     theta = campo.humedad[m]
     ideal = laminas(campo, theta)

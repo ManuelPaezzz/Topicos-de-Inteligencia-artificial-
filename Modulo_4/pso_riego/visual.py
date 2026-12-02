@@ -1,4 +1,3 @@
-"""Figuras del proyecto (Matplotlib)."""
 from __future__ import annotations
 
 import matplotlib
